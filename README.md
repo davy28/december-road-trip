@@ -1,11 +1,11 @@
-# December road trip 2026
+# December Road Trip to Bangkok
 
-A small private website for our 20 to 28 December 2026 road trip: Hat Yai, Khanom, Chumphon, Prachuap, Bangkok, Surat Thani and home to KL. English and Thai.
+A day-by-day plan for a 20 to 28 December 2026 road trip: Hat Yai, Khanom, Chumphon, Prachuap Khiri Khan, Bangkok, Surat Thani and back to Kuala Lumpur. In English and Thai.
 
-- `index.html` is the whole site: day plans, a zoomable route map, hotels, food picks, packing list and our moments.
+- `index.html` is the whole site: day plans, a zoomable route map, overnight stops, food picks, a packing list and trip highlights.
 - `img/` holds the photos (Wikimedia Commons, credited in each caption).
-- The map is drawn from Natural Earth data (public domain). The buttons under it open the real Google Maps directions.
+- The map is drawn from Natural Earth data (public domain). The buttons under it open Google Maps.
 
-Ticks, packing items and hotel notes are saved in the browser on each phone. Nothing is shared between phones on this version.
+Ticks and added packing items are saved in your own browser only. Nothing is sent anywhere.
 
-Publishing: every push to `main` goes live at https://davy28.github.io/december-road-trip/ (the Publish site workflow, or the branch build if Pages is set to deploy from a branch).
+Publishing: every push to `main` goes live on GitHub Pages.

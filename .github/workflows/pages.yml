@@ -1,0 +1,40 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Pages can be set to "GitHub Actions" or "Deploy from a branch".
+      # This workflow publishes only in the first case; a branch build handles the second.
+      - id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "type=$(gh api repos/${{ github.repository }}/pages --jq .build_type)" >> "$GITHUB_OUTPUT"
+      - if: steps.mode.outputs.type == 'workflow'
+        uses: actions/checkout@v7
+      - if: steps.mode.outputs.type == 'workflow'
+        uses: actions/configure-pages@v6
+      - if: steps.mode.outputs.type == 'workflow'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - if: steps.mode.outputs.type == 'workflow'
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -8,4 +8,4 @@ A small private website for our 20 to 28 December 2026 road trip: Hat Yai, Khano
 
 Ticks, packing items and hotel notes are saved in the browser on each phone. Nothing is shared between phones on this version.
 
-To publish: Settings > Pages > Deploy from a branch > `main` / root.
+Publishing: every push to `main` goes live at https://davy28.github.io/december-road-trip/ (the Publish site workflow, or the branch build if Pages is set to deploy from a branch).

@@ -563,8 +563,8 @@ $('#lists').addEventListener('change',e=>{const k=e.target.dataset.k;if(k)setTic
 $('#lists').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.preventDefault();delItem(d.dataset.del)}});
 $('#lists').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=i.value;i.value='';addItem(f.dataset.l,v)});
 $('#mgrid').addEventListener('click',e=>{const b=e.target.closest('.mo');if(b)setTick(b.dataset.k,!S.ticks[b.dataset.k])});
-// on a computer, links to other sites open in a new tab (phones keep their usual behaviour, e.g. opening the Maps app)
-const newTab=matchMedia('(hover:hover) and (pointer:fine)');
+// on any device with a mouse or touchpad, links to other sites open in a new tab (phones keep their usual behaviour, e.g. opening the Maps app)
+const newTab=matchMedia('(any-hover:hover),(any-pointer:fine)');
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!newTab.matches)return;if(!/^https?:/i.test(a.getAttribute('href')||''))return;a.setAttribute('target','_blank');a.setAttribute('rel','noopener')},true);
 
 // language
